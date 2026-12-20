@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AV Studio Pro" />
+  <title>Audio-to-Video Studio Pro</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent2: #8b5cf6;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 60px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #1e1b4b, #0f172a);
+      border: 1px solid #312e81;
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: #c7d2fe;
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .badge.green { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(16,185,129,0.4); }
+    .badge.amber { background: rgba(245,158,11,0.2); color: #fbbf24; border: 1px solid rgba(245,158,11,0.4); }
+    .badge.red { background: rgba(239,68,68,0.2); color: #f87171; border: 1px solid rgba(239,68,68,0.4); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card2);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn-green {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn-amber {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      border-color: transparent;
+      color: #111827;
+    }
+    .btn-red {
+      background: rgba(239,68,68,0.16);
+      border-color: rgba(239,68,68,0.45);
+      color: #fca5a5;
+    }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
+    .btn-full { width: 100%; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+    }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    input[type="text"], input[type="password"], select, textarea {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+    textarea { resize: vertical; min-height: 74px; }
+    .upload-box {
+      border: 2px dashed #475569;
+      border-radius: 12px;
+      padding: 20px 14px;
+      text-align: center;
+      background: rgba(30,41,59,0.45);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .upload-box:hover, .upload-box.active {
+      border-color: var(--accent);
+      background: rgba(99,102,241,0.12);
+    }
+    .upload-box input { display: none; }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      gap: 10px;
+    }
+    .toggle-row span { font-size: 0.86rem; font-weight: 600; }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #334155;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    input:checked + .slider { background: var(--accent); }
+    input:checked + .slider:before { transform: translateX(20px); }
+    .progress-wrap {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      height: 12px;
+      margin: 8px 0;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.2s ease;
+    }
+    .log-box {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      max-height: 140px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      margin-top: 10px;
+    }
+    .canvas-stage {
+      width: 100%;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    #previewCanvas {
+      max-width: 100%;
+      max-height: 440px;
+      display: block;
+      background: #000;
+    }
+    .storyboard {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-top: 12px;
+    }
+    .scene-card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .scene-card.playing {
+      border-color: var(--green);
+      box-shadow: 0 0 0 2px rgba(16,185,129,0.28);
+    }
+    @media (max-width: 520px) {
+      .scene-card { grid-template-columns: 1fr; }
+    }
+    .scene-thumb {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #1e293b;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .scene-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .scene-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .pill-info {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ref-preview {
+      max-height: 90px;
+      border-radius: 8px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .download-panel {
+      background: rgba(16,185,129,0.08);
+      border: 1px solid rgba(16,185,129,0.35);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2,6,23,0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      max-width: 440px;
+      width: 100%;
+    }
+    .helper { font-size: 0.78rem; color: var(--muted); margin: 4px 0 0; }
+    .row-flex { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    details summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+    details summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="brand">
+        <h1>🎬 Audio-to-Video Studio Pro</h1>
+        <p>20+ Min Chunked Sync • Style & Character Locker • Android 5-Method Download</p>
+      </div>
+      <div class="header-actions">
+        <button id="installBtn" class="btn btn-sm btn-primary">📲 Install App</button>
+        <button id="toggleApiBtn" class="btn btn-sm">🔑 API Settings</button>
+      </div>
+    </header>
+
+    <!-- API SETTINGS PANEL -->
+    <section id="apiPanel" class="card" style="display:none;">
+      <div class="step-header">
+        <h2 class="step-title">🔑 Gemini API Settings</h2>
+        <span id="apiStatusBadge" class="badge green">Key Ready</span>
+      </div>
+      <label for="apiKeyInput">Gemini API Key (saved privately in this browser)</label>
+      <div class="row-flex" style="margin-bottom:8px;">
+        <input id="apiKeyInput" type="password" placeholder="Paste your Gemini API key..." style="flex:1; min-width:200px;" />
+        <button id="toggleKeyVisBtn" class="btn btn-sm">👁 Show</button>
+      </div>
+      <div class="row-flex">
+        <button id="saveKeyBtn" class="btn btn-sm btn-primary">💾 Save Key</button>
+        <button id="testKeyBtn" class="btn btn-sm btn-green">✅ Test Key</button>
+        <button id="clearKeyBtn" class="btn btn-sm btn-red">🗑 Clear</button>
+      </div>
+      <p id="apiTestMsg" class="helper">Your key is pre-loaded. Note: Google AI Studio keys usually start with <code>AIza...</code> — if Test Key returns an auth error, paste an AI Studio key here.</p>
+    </section>
+
+    <!-- STEP 1: UPLOAD AUDIO -->
+    <section class="card">
+      <div class="step-header">
+        <h2 class="step-title"><span class="badge">Step 1</span> Upload Audio (20+ Min Ready)</h2>
+        <span id="audioMetaBadge" class="badge amber">No audio loaded</span>
+      </div>
+      <label class="upload-box" id="audioDropZone">
+        <input type="file" id="audioInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac" />
+        <div style="font-size:1.7rem;">🎙️</div>
+        <div style="font-weight:700; margin-top:4px;">Tap to Upload Voiceover Audio</div>
+        <div class="helper">MP3, WAV, M4A, OGG • Automatically splits long 20+ min audio into 45s precision chunks</div>
+      </label>
+      <div id="audioPreviewWrap" style="display:none; margin-top:12px;">
+        <audio id="audioEl" controls style="width:100%; height:40px;"></audio>
+        <div class="row-flex" style="margin-top:8px;">
+          <span class="pill-info" id="audioFileInfo">File: —</span>
+          <span class="pill-info" id="audioChunkInfo">Chunks: —</span>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:12px;">
+        <div>
+          <label for="aspectSelect">Aspect Ratio</label>
+          <select id="aspectSelect">
+            <option value="16:9" selected>16:9 YouTube (1280×720)</option>
+            <option value="9:16">9:16 Shorts/Reels (720×1280)</option>
+          </select>
+        </div>
+        <div class="toggle-row" style="margin-top:20px;">
+          <span>💬 Burned-in Captions</span>
+          <label class="switch"><input type="checkbox" id="captionsToggle" checked /><span class="slider"></span></label>
+        </div>
+        <div class="toggle-row" style="margin-top:20px;">
+          <span>🎥 Ken Burns Zoom</span>
+          <label class="switch"><input type="checkbox" id="kenBurnsToggle" checked /><span class="slider"></span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: VIDEO STYLE & MAIN CHARACTER STUDIO -->
+    <section class="card">
+      <div class="step-header">
+        <h2 class="step-title"><span class="badge">Step 2</span> Video Style & Main Character Studio</h2>
+        <span class="badge green">Style Locked</span>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="stylePreset">Visual Style Preset</label>
+          <select id="stylePreset">
+            <option value="ref_ink" selected>My Reference Style (2D Ink Explainer)</option>
+            <option value="dark_crime">Dark True Crime & Mystery 2D</option>
+            <option value="hist_map">Historical Vintage Paper & Ink</option>
+            <option value="comic_clean">Modern Clean 2D Vector Cartoon</option>
+            <option value="custom">Custom Style (Edit Below)</option>
+          </select>
+        </div>
+        <div>
+          <label>Clone Style from Reference Video Screenshot</label>
+          <label class="btn btn-full" style="justify-content:center; margin-bottom:0;">
+            🖼️ Upload Reference Screenshot
+            <input type="file" id="refStyleInput" accept="image/*" style="display:none;" />
+          </label>
+          <img id="refStylePreview" class="ref-preview" alt="Reference style preview" />
+          <p id="refStyleStatus" class="helper">Optional: AI extracts exact colors, outlines & shading.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label for="masterStylePrompt">Locked Master Style Prompt (applied to every scene)</label>
+        <textarea id="masterStylePrompt">2D hand-drawn digital ink cartoon illustration, muted earthy flat cel-shading (terracotta, ochre, olive, warm parchment), clean thick black ink outlines, expressive simple character poses, clean uncluttered background, strictly zero text, no letters, no watermarks.</textarea>
+      </div>
+
+      <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+        <div class="row-flex" style="justify-content:space-between; margin-bottom:8px;">
+          <strong style="font-size:0.92rem;">🧑 Main Character Locker</strong>
+          <div class="row-flex">
+            <span style="font-size:0.78rem; color:var(--muted);">Strict Consistency</span>
+            <label class="switch"><input type="checkbox" id="strictCharToggle" checked /><span class="slider"></span></label>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="charDescInput">Main Character Description</label>
+            <textarea id="charDescInput" placeholder="e.g., Bald white-headed stick-limb narrator wearing a dark charcoal hoodie, expressive black dot eyes, minimal ink style...">Bald white-headed 2D ink cartoon narrator with expressive simple eyes and stick-limb proportions, consistent silhouette across every scene.</textarea>
+          </div>
+          <div>
+            <label>Or Upload Main Character Photo / Drawing</label>
+            <label class="btn btn-full" style="justify-content:center; margin-bottom:0;">
+              📸 Upload Character Reference
+              <input type="file" id="charRefInput" accept="image/*" style="display:none;" />
+            </label>
+            <img id="charRefPreview" class="ref-preview" alt="Character reference preview" />
+            <p id="charRefStatus" class="helper">AI locks facial features & outfit into every scene featuring your character.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: AUTO-GENERATE SYNCED SCENES -->
+    <section class="card">
+      <div class="step-header">
+        <h2 class="step-title"><span class="badge">Step 3</span> Auto-Generate Synced Scenes</h2>
+        <span id="genStatusBadge" class="badge amber">Ready</span>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label for="pacingSelect">Scene Pacing (Visual Change Speed)</label>
+          <select id="pacingSelect">
+            <option value="fast">Fast Viral (2.0s – 3.5s per scene)</option>
+            <option value="balanced" selected>Balanced Reference (2.5s – 4.5s per scene)</option>
+            <option value="relaxed">Relaxed Documentary (4.5s – 7.0s per scene)</option>
+          </select>
+        </div>
+        <div>
+          <label for="imageModelSelect">Image Engine</label>
+          <select id="imageModelSelect">
+            <option value="auto" selected>Auto (Imagen 3 → Gemini Image fallback)</option>
+            <option value="gemini">Gemini Native Image Only</option>
+            <option value="imagen">Imagen 3 Only</option>
+          </select>
+        </div>
+      </div>
+      <div class="row-flex">
+        <button id="generateBtn" class="btn btn-primary" style="flex:1; min-width:200px;">✨ Generate Synced Scenes Automatically</button>
+        <button id="pauseBtn" class="btn btn-amber" disabled>⏸ Pause</button>
+        <button id="cancelBtn" class="btn btn-red" disabled>⏹ Cancel</button>
+      </div>
+
+      <div style="margin-top:12px;">
+        <div class="row-flex" style="justify-content:space-between; font-size:0.8rem; color:var(--muted);">
+          <span id="progressLabel">Waiting for audio...</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+      </div>
+      <div id="logBox" class="log-box">Ready. Upload your audio in Step 1, then tap "Generate Synced Scenes Automatically".</div>
+    </section>
+
+    <!-- STEP 4: LIVE PREVIEW & INTERACTIVE STORYBOARD -->
+    <section class="card">
+      <div class="step-header">
+        <h2 class="step-title"><span class="badge">Step 4</span> Live Preview & Storyboard Sync</h2>
+        <span id="sceneCountBadge" class="badge">0 scenes</span>
+      </div>
+
+      <div class="canvas-stage">
+        <canvas id="previewCanvas" width="1280" height="720"></canvas>
+      </div>
+
+      <div class="row-flex" style="justify-content:space-between; margin-bottom:10px;">
+        <div class="row-flex">
+          <button id="playPreviewBtn" class="btn btn-green btn-sm">▶ Play Synced Preview</button>
+          <button id="stopPreviewBtn" class="btn btn-sm">⏹ Stop</button>
+        </div>
+        <span id="timecodePill" class="pill-info">00:00.0 / 00:00.0</span>
+      </div>
+
+      <div class="toggle-row" style="margin-bottom:10px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:190px;">
+          <span>⏱ Fine-Tune Sync Offset: <strong id="syncOffsetVal">0.00s</strong></span>
+          <div class="helper">Slide left/right if pictures feel slightly early or late.</div>
+        </div>
+        <input id="syncOffsetSlider" type="range" min="-1.0" max="1.0" step="0.05" value="0" style="flex:1; min-width:160px;" />
+      </div>
+
+      <div id="storyboardList" class="storyboard">
+        <div style="text-align:center; padding:22px; color:var(--muted); font-size:0.86rem;">
+          Your synced micro-scenes will appear here. Each card lets you play its audio slice, nudge timing (±0.2s), or regenerate its image.
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5: RENDER & 5-METHOD ANDROID DOWNLOAD -->
+    <section class="card">
+      <div class="step-header">
+        <h2 class="step-title"><span class="badge">Step 5</span> Render & Download Video (Android Ready)</h2>
+        <span id="renderStatusBadge" class="badge amber">Idle</span>
+      </div>
+
+      <div class="grid-3">
+        <button id="quickTestRenderBtn" class="btn btn-amber">⚡ Quick 5s Download Test</button>
+        <button id="render20sBtn" class="btn btn-primary">🎬 Render 20s Test Clip</button>
+        <button id="renderFullBtn" class="btn btn-green">🚀 Render Full Video</button>
+      </div>
+      <p class="helper" style="margin-top:8px;">Tip: Tap <strong>⚡ Quick 5s Download Test</strong> anytime to confirm saving works on your Android phone in 5 seconds.</p>
+
+      <div style="margin-top:10px;">
+        <div class="row-flex" style="justify-content:space-between; font-size:0.8rem; color:var(--muted);">
+          <span id="renderProgressLabel">Not rendering</span>
+          <span id="renderProgressPct">0%</span>
+        </div>
+        <div class="progress-wrap"><div id="renderProgressBar" class="progress-bar"></div></div>
+      </div>
+
+      <div id="downloadPanel" class="download-panel" style="display:none;">
+        <div class="row-flex" style="justify-content:space-between; margin-bottom:10px;">
+          <strong style="color:#34d399;">✅ Video Ready!</strong>
+          <span id="videoMetaPill" class="badge green">— MB</span>
+        </div>
+
+        <video id="outputVideo" controls playsinline style="width:100%; border-radius:10px; background:#000; max-height:360px; margin-bottom:10px;"></video>
+
+        <div class="grid-2">
+          <a id="dlDirectBtn" class="btn btn-green" download="audio-to-video-pro.webm">⬇️ 1. Direct Download</a>
+          <button id="dlShareBtn" class="btn btn-primary">📤 2. Save / Share to Phone (Best for Android)</button>
+          <button id="dlDataUriBtn" class="btn">📱 3. Alt Download (WebView Fix)</button>
+          <button id="dlNewTabBtn" class="btn">🔗 4. Open Video in New Tab</button>
+        </div>
+        <div class="row-flex" style="margin-top:10px; justify-content:space-between;">
+          <span class="helper">5. Or tap <strong>⋮</strong> (or long-press) on the video player above → <strong>Download</strong>.</span>
+          <button id="dlSrtBtn" class="btn btn-sm">📝 Download SRT Subtitles</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- INSTALL MODAL -->
+  <div id="installModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 style="margin-top:0;">📲 Install as an Android App</h3>
+      <ol style="padding-left:18px; color:#cbd5e1; font-size:0.9rem; line-height:1.6;">
+        <li>Open this page in <strong>Google Chrome</strong> on your Android phone.</li>
+        <li>Tap the <strong>⋮ (three dots)</strong> menu in the top-right corner of Chrome.</li>
+        <li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+      </ol>
+      <p class="helper">It will appear on your home screen with its own icon and open full-screen like a native app.</p>
+      <div style="text-align:right; margin-top:14px;">
+        <button id="closeInstallModal" class="btn btn-primary btn-sm">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION & DEFAULT KEY
+    // =========================================================================
+    const DEFAULT_API_KEY = "AQ.Ab8RN6J__LOqxGzFRT6vsF872cKizB81RUeD17-8GXhfNV4bRw";
+    const STORAGE_KEY = "av_studio_pro_gemini_key";
+
+    const STYLE_PRESETS = {
+      ref_ink: "2D hand-drawn digital ink cartoon illustration, muted earthy flat cel-shading (terracotta, ochre, olive, warm parchment), clean thick black ink outlines, expressive simple character poses, clean uncluttered background, strictly zero text, no letters, no watermarks.",
+      dark_crime: "Moody 2D graphic novel mystery illustration, noir chiaroscuro lighting, deep midnight blue and slate shadows with warm amber highlights, crisp ink linework, cinematic framing, strictly zero text, no letters, no watermarks.",
+      hist_map: "Vintage 2D historical storybook ink-and-watercolor illustration on aged parchment texture, muted sepia, burnt sienna, and slate blue palette, clean hand-drawn outlines, strictly zero text, no letters, no watermarks.",
+      comic_clean: "Modern clean 2D flat vector explainer animation style, bold outlines, vibrant balanced colors, minimal geometric backgrounds, crisp storytelling composition, strictly zero text, no letters, no watermarks.",
+      custom: ""
+    };
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    const state = {
+      audioFile: null,
+      audioUrl: null,
+      audioBuffer: null,
+      audioDuration: 0,
+      scenes: [],
+      isGenerating: false,
+      isPaused: false,
+      cancelRequested: false,
+      isPreviewPlaying: false,
+      previewCtx: null,
+      previewSource: null,
+      previewStartCtxTime: 0,
+      previewRafId: null,
+      syncOffset: 0,
+      lastBlob: null,
+      lastBlobUrl: null,
+      lastExt: "webm",
+      lastMime: "video/webm",
+      deferredPrompt: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    // =========================================================================
+    // DYNAMIC PWA MANIFEST & INSTALL HANDLER
+    // =========================================================================
+    (function setupPWA() {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#4f46e5"/><circle cx="256" cy="256" r="150" fill="#0f172a"/><polygon points="220,180 340,256 220,332" fill="#34d399"/></svg>`;
+      const iconUrl = "data:image/svg+xml;base64," + btoa(iconSvg);
+      const manifest = {
+        name: "Audio-to-Video Studio Pro",
+        short_name: "AV Studio",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#0b1120",
+        theme_color: "#0f172a",
+        icons: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        state.deferredPrompt = e;
+      });
+    })();
+
+    $("installBtn").addEventListener("click", async () => {
+      if (state.deferredPrompt) {
+        state.deferredPrompt.prompt();
+        await state.deferredPrompt.userChoice;
+        state.deferredPrompt = null;
+      } else {
+        $("installModal").classList.add("open");
+      }
+    });
+    $("closeInstallModal").addEventListener("click", () => $("installModal").classList.remove("open"));
+    $("installModal").addEventListener("click", (e) => {
+      if (e.target === $("installModal")) $("installModal").classList.remove("open");
+    });
+
+    // =========================================================================
+    // API KEY MANAGEMENT
+    // =========================================================================
+    function getApiKey() {
+      const saved = (localStorage.getItem(STORAGE_KEY) || "").trim();
+      return saved || DEFAULT_API_KEY;
+    }
+
+    function refreshApiUI() {
+      const key = getApiKey();
+      $("apiKeyInput").value = key;
+      const badge = $("apiStatusBadge");
+      if (key) {
+        badge.textContent = "Key Ready";
+        badge.className = "badge green";
+      } else {
+        badge.textContent = "No Key";
+        badge.className = "badge red";
+      }
+    }
+    refreshApiUI();
+
+    $("toggleApiBtn").addEventListener("click", () => {
+      const p = $("apiPanel");
+      p.style.display = p.style.display === "none" ? "block" : "none";
+    });
+    $("toggleKeyVisBtn").addEventListener("click", () => {
+      const inp = $("apiKeyInput");
+      inp.type = inp.type === "password" ? "text" : "password";
+      $("toggleKeyVisBtn").textContent = inp.type === "password" ? "👁 Show" : "🙈 Hide";
+    });
+    $("saveKeyBtn").addEventListener("click", () => {
+      const v = $("apiKeyInput").value.trim();
+      localStorage.setItem(STORAGE_KEY, v);
+      refreshApiUI();
+      $("apiTestMsg").textContent = "✅ Key saved privately in this browser.";
+    });
+    $("clearKeyBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      $("apiKeyInput").value = "";
+      $("apiStatusBadge").textContent = "Cleared (Default Active)";
+      $("apiStatusBadge").className = "badge amber";
+      $("apiTestMsg").textContent = "Cleared custom key from browser storage.";
+    });
+    $("testKeyBtn").addEventListener("click", async () => {
+      const key = $("apiKeyInput").value.trim() || getApiKey();
+      $("apiTestMsg").textContent = "Testing API key with Gemini...";
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+        if (res.ok) {
+          $("apiTestMsg").textContent = "✅ Success! Your Gemini API key is valid and active.";
+          $("apiStatusBadge").textContent = "Verified";
+          $("apiStatusBadge").className = "badge green";
+        } else {
+          const err = await res.text();
+          $("apiTestMsg").textContent = `⚠️ Key rejected (HTTP ${res.status}). Google AI Studio keys usually start with "AIza..." — get one at aistudio.google.com/apikey. Details: ${err.slice(0, 140)}`;
+          $("apiStatusBadge").textContent = "Auth Error";
+          $("apiStatusBadge").className = "badge red";
+        }
+      } catch (e) {
+        $("apiTestMsg").textContent = "❌ Network error while testing key: " + e.message;
+      }
+    });
+
+    // =========================================================================
+    // LOGGING & HELPERS
+    // =========================================================================
+    function log(msg) {
+      const box = $("logBox");
+      const ts = new Date().toLocaleTimeString([], { hour12: false });
+      box.textContent += `\n[${ts}] ${msg}`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) sec = 0;
+      const m = Math.floor(sec / 60);
+      const s = (sec % 60).toFixed(1).padStart(4, "0");
+      return `${String(m).padStart(2, "0")}:${s}`;
+    }
+
+    function fmtSrtTime(sec) {
+      if (!isFinite(sec) || sec < 0) sec = 0;
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = Math.floor(sec % 60);
+      const ms = Math.round((sec - Math.floor(sec)) * 1000);
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")},${String(ms).padStart(3, "0")}`;
+    }
+
+    function getCanvasDims() {
+      return $("aspectSelect").value === "9:16"
+        ? { w: 720, h: 1280 }
+        : { w: 1280, h: 720 };
+    }
+
+    $("aspectSelect").addEventListener("change", () => {
+      const { w, h } = getCanvasDims();
+      const c = $("previewCanvas");
+      c.width = w;
+      c.height = h;
+      drawIdleFrame();
+    });
+
+    function drawIdleFrame() {
+      const c = $("previewCanvas");
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = `bold ${Math.round(c.width * 0.032)}px sans-serif`;
+      ctx.textAlign = "center";
+      ctx.fillText("Audio-to-Video Studio Pro", c.width / 2, c.height / 2 - 14);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = `${Math.round(c.width * 0.02)}px sans-serif`;
+      ctx.fillText("Upload audio & generate scenes to preview here", c.width / 2, c.height / 2 + 24);
+    }
+    drawIdleFrame();
+
+    // =========================================================================
+    // STEP 1: AUDIO UPLOAD & DECODING
+    // =========================================================================
+    $("audioInput").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      state.audioFile = file;
+      if (state.audioUrl) URL.revokeObjectURL(state.audioUrl);
+      state.audioUrl = URL.createObjectURL(file);
+
+      $("audioEl").src = state.audioUrl;
+      $("audioPreviewWrap").style.display = "block";
+      $("audioMetaBadge").textContent = "Decoding...";
+      $("audioMetaBadge").className = "badge amber";
+      log(`Loading audio: ${file.name} (${(file.size / 1048576).toFixed(2)} MB)...`);
+
+      try {
+        const arrayBuf = await file.arrayBuffer();
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const decoded = await ctx.decodeAudioData(arrayBuf.slice(0));
+        await ctx.close();
+
+        state.audioBuffer = decoded;
+        state.audioDuration = decoded.duration;
+        const chunks = Math.ceil(decoded.duration / 45);
+        $("audioMetaBadge").textContent = `${fmtTime(decoded.duration)} Ready`;
+        $("audioMetaBadge").className = "badge green";
+        $("audioFileInfo").textContent = `File: ${file.name}`;
+        $("audioChunkInfo").textContent = `45s Chunks: ${chunks}`;
+        $("timecodePill").textContent = `00:00.0 / ${fmtTime(decoded.duration)}`;
+        log(`Decoded ${fmtTime(decoded.duration)} audio (${decoded.sampleRate}Hz). Split plan: ${chunks} precision chunk(s).`);
+      } catch (err) {
+        $("audioMetaBadge").textContent = "Decode Error";
+        $("audioMetaBadge").className = "badge red";
+        log("❌ Could not decode audio file: " + err.message);
+      }
+    });
+
+    // =========================================================================
+    // STEP 2: STYLE PRESETS & REFERENCE VISION ANALYSIS
+    // =========================================================================
+    $("stylePreset").addEventListener("change", () => {
+      const v = $("stylePreset").value;
+      if (STYLE_PRESETS[v]) $("masterStylePrompt").value = STYLE_PRESETS[v];
+    });
+
+    async function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(",")[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function analyzeImageWithGemini(file, instruction) {
+      const key = getApiKey();
+      const b64 = await fileToBase64(file);
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { text: instruction },
+              { inline_data: { mime_type: file.type || "image/jpeg", data: b64 } }
+            ]
+          }]
+        })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 150)}`);
+      const data = await res.json();
+      return data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
+    }
+
+    $("refStyleInput").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = $("refStylePreview");
+      img.src = URL.createObjectURL(file);
+      img.style.display = "block";
+      $("refStyleStatus").textContent = "🔍 Extracting exact art style with Gemini Vision...";
+      try {
+        const desc = await analyzeImageWithGemini(
+          file,
+          "Describe ONLY the visual art style of this image as a concise image-generation style prompt (medium, linework, color palette, shading, lighting, background simplicity). End with: 'strictly zero text, no letters, no watermarks.' Do not describe the specific plot or objects."
+        );
+        if (desc) {
+          $("stylePreset").value = "custom";
+          $("masterStylePrompt").value = desc;
+          $("refStyleStatus").textContent = "✅ Reference style locked into Master Style Prompt!";
+          log("Locked reference screenshot art style.");
+        }
+      } catch (err) {
+        $("refStyleStatus").textContent = "❌ Style extraction failed: " + err.message;
+      }
+    });
+
+    $("charRefInput").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = $("charRefPreview");
+      img.src = URL.createObjectURL(file);
+      img.style.display = "block";
+      $("charRefStatus").textContent = "🔍 Locking character identity with Gemini Vision...";
+      try {
+        const desc = await analyzeImageWithGemini(
+          file,
+          "Describe this character's exact visual identity in 2 concise sentences for consistent 2D illustration generation (head shape, hair/baldness, facial features, expression style, clothing colors, proportions). Do not mention the background."
+        );
+        if (desc) {
+          $("charDescInput").value = desc;
+          $("charRefStatus").textContent = "✅ Character identity locked!";
+          log("Locked main character visual identity.");
+        }
+      } catch (err) {
+        $("charRefStatus").textContent = "❌ Character extraction failed: " + err.message;
+      }
+    });
+
+    // =========================================================================
+    // AUDIO SLICING TO 16kHz MONO WAV + WAVEFORM PAUSE SNAPPING (VAD)
+    // =========================================================================
+    function sliceAudioTo16kWavBase64(audioBuffer, startSec, endSec) {
+      const targetRate = 16000;
+      const srcRate = audioBuffer.sampleRate;
+      const startSample = Math.max(0, Math.floor(startSec * srcRate));
+      const endSample = Math.min(audioBuffer.length, Math.floor(endSec * srcRate));
+      const srcLen = Math.max(1, endSample - startSample);
+      const outLen = Math.max(1, Math.floor((srcLen / srcRate) * targetRate));
+      const numChannels = audioBuffer.numberOfChannels;
+
+      const pcm = new Int16Array(outLen);
+      for (let i = 0; i < outLen; i++) {
+        const srcIdx = startSample + Math.floor((i / targetRate) * srcRate);
+        let sample = 0;
+        for (let ch = 0; ch < numChannels; ch++) {
+          sample += audioBuffer.getChannelData(ch)[Math.min(srcIdx, audioBuffer.length - 1)];
+        }
+        sample /= numChannels;
+        const clamped = Math.max(-1, Math.min(1, sample));
+        pcm[i] = clamped < 0 ? clamped * 0x8000 : clamped * 0x7fff;
+      }
+
+      const wavBuf = new ArrayBuffer(44 + pcm.length * 2);
+      const view = new DataView(wavBuf);
+      const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + pcm.length * 2, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, targetRate, true);
+      view.setUint32(28, targetRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, "data");
+      view.setUint32(40, pcm.length * 2, true);
+      let offset = 44;
+      for (let i = 0; i < pcm.length; i++, offset += 2) view.setInt16(offset, pcm[i], true);
+
+      const bytes = new Uint8Array(wavBuf);
+      let binary = "";
+      const step = 0x8000;
+      for (let i = 0; i < bytes.length; i += step) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+      }
+      return btoa(binary);
+    }
+
+    function snapToSpeechPause(audioBuffer, targetSec, minSec, maxSec) {
+      const sr = audioBuffer.sampleRate;
+      const ch = audioBuffer.getChannelData(0);
+      const win = Math.floor(sr * 0.04); // 40ms window
+      const searchMin = Math.max(minSec, targetSec - 0.35);
+      const searchMax = Math.min(maxSec, targetSec + 0.35);
+      let bestTime = targetSec;
+      let lowestRms = Infinity;
+
+      for (let t = searchMin; t <= searchMax; t += 0.03) {
+        const idx = Math.floor(t * sr);
+        if (idx < 0 || idx + win >= ch.length) continue;
+        let sum = 0;
+        for (let i = 0; i < win; i += 4) {
+          const s = ch[idx + i];
+          sum += s * s;
+        }
+        const rms = Math.sqrt(sum / (win / 4));
+        if (rms < lowestRms) {
+          lowestRms = rms;
+          bestTime = t;
+        }
+      }
+      return Number(bestTime.toFixed(2));
+    }
+
+    function normalizeChunkScenes(rawScenes, chunkStart, chunkEnd, audioBuffer) {
+      const chunkDur = chunkEnd - chunkStart;
+      if (!Array.isArray(rawScenes) || !rawScenes.length) return [];
+
+      // Check AI timestamp drift; if >4% off, re-proportion by spoken word weight
+      const lastEnd = Number(rawScenes[rawScenes.length - 1].end) || 0;
+      const driftRatio = Math.abs(lastEnd - chunkDur) / Math.max(1, chunkDur);
+
+      let cursor = chunkStart;
+      const totalWords = rawScenes.reduce((acc, s) => acc + Math.max(2, (s.caption || "").trim().split(/\s+/).length), 0);
+
+      const out = rawScenes.map((s, idx) => {
+        let st, en;
+        if (driftRatio > 0.04 || !isFinite(s.start) || !isFinite(s.end) || s.end <= s.start) {
+          const words = Math.max(2, (s.caption || "").trim().split(/\s+/).length);
+          const dur = (words / totalWords) * chunkDur;
+          st = cursor;
+          en = idx === rawScenes.length - 1 ? chunkEnd : cursor + dur;
+          cursor = en;
+        } else {
+          st = chunkStart + Number(s.start);
+          en = idx === rawScenes.length - 1 ? chunkEnd : chunkStart + Number(s.end);
+        }
+        return {
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          start: Number(st.toFixed(2)),
+          end: Number(en.toFixed(2)),
+          caption: (s.caption || "").trim(),
+          imagePrompt: (s.imagePrompt || "Simple 2D scene illustration").trim(),
+          cameraMotion: s.cameraMotion || (idx % 2 === 0 ? "zoom-in" : "pan-right"),
+          hasMainCharacter: Boolean(s.hasMainCharacter),
+          imgDataUrl: null,
+          imgEl: null
+        };
+      });
+
+      // Snap internal boundaries to real waveform pauses (VAD)
+      for (let i = 0; i < out.length - 1; i++) {
+        const minBound = out[i].start + 1.0;
+        const maxBound = out[i + 1].end - 1.0;
+        if (maxBound > minBound) {
+          const snapped = snapToSpeechPause(audioBuffer, out[i].end, minBound, maxBound);
+          out[i].end = snapped;
+          out[i + 1].start = snapped;
+        }
+      }
+      return out;
+    }
+
+    // =========================================================================
+    // GEMINI SCENE PLANNER & IMAGE GENERATOR
+    // =========================================================================
+    async function planChunkWithGemini(wavBase64, chunkDurSec) {
+      const key = getApiKey();
+      const pacing = $("pacingSelect").value;
+      const pacingText = pacing === "fast" ? "2.0 to 3.5 seconds" : pacing === "relaxed" ? "4.5 to 7.0 seconds" : "2.5 to 4.5 seconds";
+
+      const prompt = `Listen carefully to this ${chunkDurSec.toFixed(1)}-second audio clip.
+Transcribe it accurately and split it into consecutive visual micro-scenes, each lasting ${pacingText}, covering 0.0 to ${chunkDurSec.toFixed(1)} with zero gaps.
+For each scene, write a LITERAL, concrete visual description (imagePrompt) showing the exact action, object, or idea spoken in those words. Keep each frame clean and simple. Never include text or words in the imagePrompt.
+Return ONLY valid JSON array with objects having exact keys:
+[
+  {
+    "start": 0.0,
+    "end": 3.2,
+    "caption": "Exact spoken words for this scene",
+    "imagePrompt": "Concrete single-action visual description matching those exact words",
+    "cameraMotion": "zoom-in" | "zoom-out" | "pan-left" | "pan-right",
+    "hasMainCharacter": true
+  }
+]`;
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { text: prompt },
+              { inline_data: { mime_type: "audio/wav", data: wavBase64 } }
+            ]
+          }],
+          generationConfig: { responseMimeType: "application/json" }
+        })
+      });
+
+      if (!res.ok) {
+        const txt = await res.text();
+        throw new Error(`Gemini Audio API HTTP ${res.status}: ${txt.slice(0, 180)}`);
+      }
+      const data = await res.json();
+      const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "[]";
+      const cleaned = rawText.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+      return JSON.parse(cleaned);
+    }
+
+    function buildFullImagePrompt(scene) {
+      const style = $("masterStylePrompt").value.trim();
+      const charDesc = $("charDescInput").value.trim();
+      const strictChar = $("strictCharToggle").checked;
+      let full = scene.imagePrompt;
+      if (scene.hasMainCharacter && charDesc) {
+        full = `${strictChar ? "Main character (maintain strict visual consistency): " : ""}${charDesc}. Action/Scene: ${full}`;
+      }
+      return `${full}. Art Style: ${style}. Strictly zero text, no words, no labels, no watermarks.`;
+    }
+
+    async function generateSceneImage(scene) {
+      const key = getApiKey();
+      const fullPrompt = buildFullImagePrompt(scene);
+      const aspect = $("aspectSelect").value;
+      const mode = $("imageModelSelect").value;
+
+      // 1) Try Imagen 3
+      if (mode === "auto" || mode === "imagen") {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(key)}`;
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              instances: [{ prompt: fullPrompt }],
+              parameters: { sampleCount: 1, aspectRatio: aspect }
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const b64 = data.predictions?.[0]?.bytesBase64Encoded;
+            if (b64) return `data:image/png;base64,${b64}`;
+          }
+        } catch (_) {}
+      }
+
+      // 2) Try Gemini Native Image models
+      if (mode === "auto" || mode === "gemini") {
+        const models = ["gemini-2.5-flash-image", "gemini-2.0-flash-exp-image-generation"];
+        for (const m of models) {
+          try {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(key)}`;
+            const res = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: `Generate a ${aspect} aspect ratio illustration: ${fullPrompt}` }] }],
+                generationConfig: { responseModalities: ["IMAGE", "TEXT"] }
+              })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              const parts = data.candidates?.[0]?.content?.parts || [];
+              const imgPart = parts.find((p) => p.inlineData?.data || p.inline_data?.data);
+              if (imgPart) {
+                const inline = imgPart.inlineData || imgPart.inline_data;
+                return `data:${inline.mimeType || inline.mime_type || "image/png"};base64,${inline.data}`;
+              }
+            }
+          } catch (_) {}
+        }
+      }
+
+      // 3) Fallback stylized placeholder so pipeline never crashes
+      return createFallbackCardImage(scene.caption, aspect);
+    }
+
+    function createFallbackCardImage(caption, aspect) {
+      const c = document.createElement("canvas");
+      c.width = aspect === "9:16" ? 720 : 1280;
+      c.height = aspect === "9:16" ? 1280 : 720;
+      const ctx = c.getContext("2d");
+      const grad = ctx.createLinearGradient(0, 0, c.width, c.height);
+      grad.addColorStop(0, "#1e1b4b");
+      grad.addColorStop(1, "#0f172a");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.strokeStyle = "#6366f1";
+      ctx.lineWidth = 8;
+      ctx.strokeRect(24, 24, c.width - 48, c.height - 48);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = `bold ${Math.round(c.width * 0.036)}px sans-serif`;
+      ctx.textAlign = "center";
+      ctx.fillText("Image Placeholder (Tap 🔄 Regen)", c.width / 2, c.height / 2 - 20);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = `${Math.round(c.width * 0.024)}px sans-serif`;
+      ctx.fillText((caption || "").slice(0, 55), c.width / 2, c.height / 2 + 28);
+      return c.toDataURL("image/png");
+    }
+
+    function loadImgElement(dataUrl) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = dataUrl;
+      });
+    }
+
+    // =========================================================================
+    // STEP 3: GENERATION PIPELINE (PAUSE / RESUME / CANCEL)
+    // =========================================================================
+    async function waitWhilePaused() {
+      while (state.isPaused && !state.cancelRequested) {
+        await new Promise((r) => setTimeout(r, 250));
+      }
+    }
+
+    $("pauseBtn").addEventListener("click", () => {
+      state.isPaused = !state.isPaused;
+      $("pauseBtn").textContent = state.isPaused ? "▶ Resume" : "⏸ Pause";
+      $("genStatusBadge").textContent = state.isPaused ? "Paused" : "Generating...";
+      log(state.isPaused ? "⏸ Generation paused." : "▶ Resuming generation...");
+    });
+
+    $("cancelBtn").addEventListener("click", () => {
+      state.cancelRequested = true;
+      state.isPaused = false;
+      log("⏹ Cancel requested...");
+    });
+
+    $("generateBtn").addEventListener("click", async () => {
+      if (!state.audioBuffer) {
+        alert("Please upload an audio file in Step 1 first.");
+        return;
+      }
+      if (!getApiKey()) {
+        alert("Please enter your Gemini API key in 🔑 API Settings.");
+        $("apiPanel").style.display = "block";
+        return;
+      }
+
+      state.isGenerating = true;
+      state.isPaused = false;
+      state.cancelRequested = false;
+      state.scenes = [];
+      renderStoryboard();
+
+      $("generateBtn").disabled = true;
+      $("pauseBtn").disabled = false;
+      $("cancelBtn").disabled = false;
+      $("genStatusBadge").textContent = "Generating...";
+      $("genStatusBadge").className = "badge amber";
+
+      const chunkSize = 45;
+      const totalDur = state.audioDuration;
+      const totalChunks = Math.ceil(totalDur / chunkSize);
+
+      try {
+        // Phase 1: Chunked Audio Transcription & Micro-Scene Planning
+        for (let c = 0; c < totalChunks; c++) {
+          await waitWhilePaused();
+          if (state.cancelRequested) throw new Error("Cancelled by user");
+
+          const start = c * chunkSize;
+          const end = Math.min(totalDur, (c + 1) * chunkSize);
+          const pct = Math.round(((c) / totalChunks) * 40);
+          $("progressBar").style.width = `${pct}%`;
+          $("progressPct").textContent = `${pct}%`;
+          $("progressLabel").textContent = `Analyzing audio chunk ${c + 1}/${totalChunks} (${fmtTime(start)}–${fmtTime(end)})...`;
+          log(`Chunk ${c + 1}/${totalChunks}: encoding 16kHz mono WAV & syncing micro-scenes...`);
+
+          const wavB64 = sliceAudioTo16kWavBase64(state.audioBuffer, start, end);
+          const rawScenes = await planChunkWithGemini(wavB64, end - start);
+          const normalized = normalizeChunkScenes(rawScenes, start, end, state.audioBuffer);
+          state.scenes.push(...normalized);
+          renderStoryboard();
+          log(`Chunk ${c + 1}/${totalChunks}: locked ${normalized.length} pause-snapped scenes.`);
+        }
+
+        // Phase 2: Sequential Image Generation
+        const totalScenes = state.scenes.length;
+        for (let i = 0; i < totalScenes; i++) {
+          await waitWhilePaused();
+          if (state.cancelRequested) throw new Error("Cancelled by user");
+
+          const pct = 40 + Math.round(((i + 1) / Math.max(1, totalScenes)) * 60);
+          $("progressBar").style.width = `${pct}%`;
+          $("progressPct").textContent = `${pct}%`;
+          $("progressLabel").textContent = `Drawing scene ${i + 1}/${totalScenes}...`;
+
+          const dataUrl = await generateSceneImage(state.scenes[i]);
+          state.scenes[i].imgDataUrl = dataUrl;
+          state.scenes[i].imgEl = await loadImgElement(dataUrl);
+          updateSceneThumb(i);
+          if (i === 0) drawSceneAtTime(0);
+        }
+
+        $("genStatusBadge").textContent = "Complete";
+        $("genStatusBadge").className = "badge green";
+        $("progressLabel").textContent = `All ${state.scenes.length} synced scenes ready!`;
+        log(`✅ Done! ${state.scenes.length} scenes synced and illustrated.`);
+      } catch (err) {
+        $("genStatusBadge").textContent = state.cancelRequested ? "Cancelled" : "Error";
+        $("genStatusBadge").className = "badge red";
+        log(`❌ ${err.message}`);
+      } finally {
+        state.isGenerating = false;
+        $("generateBtn").disabled = false;
+        $("pauseBtn").disabled = true;
+        $("pauseBtn").textContent = "⏸ Pause";
+        $("cancelBtn").disabled = true;
+      }
+    });
+
+    // =========================================================================
+    // STEP 4: STORYBOARD UI + MASTER AUDIO CLOCK PREVIEW
+    // =========================================================================
+    $("syncOffsetSlider").addEventListener("input", () => {
+      state.syncOffset = parseFloat($("syncOffsetSlider").value) || 0;
+      $("syncOffsetVal").textContent = `${state.syncOffset >= 0 ? "+" : ""}${state.syncOffset.toFixed(2)}s`;
+    });
+
+    function renderStoryboard() {
+      const list = $("storyboardList");
+      $("sceneCountBadge").textContent = `${state.scenes.length} scene${state.scenes.length === 1 ? "" : "s"}`;
+      if (!state.scenes.length) {
+        list.innerHTML = `<div style="text-align:center; padding:22px; color:var(--muted); font-size:0.86rem;">Your synced micro-scenes will appear here.</div>`;
+        return;
+      }
+      list.innerHTML = "";
+      state.scenes.forEach((s, idx) => {
+        const card = document.createElement("div");
+        card.className = "scene-card";
+        card.id = `sceneCard_${idx}`;
+        card.innerHTML = `
+          <div>
+            <div class="scene-thumb" id="sceneThumb_${idx}">
+              ${s.imgDataUrl ? `<img src="${s.imgDataUrl}" alt="Scene ${idx + 1}" />` : `Drawing #${idx + 1}...`}
+            </div>
+            <div style="font-size:0.74rem; color:var(--muted); margin-top:5px; text-align:center;">
+              #${idx + 1} • <span id="sceneTime_${idx}">${fmtTime(s.start)} – ${fmtTime(s.end)}</span>
+            </div>
+          </div>
+          <div>
+            <input type="text" value="${escapeHtml(s.caption)}" data-idx="${idx}" data-field="caption" style="padding:6px 8px; font-size:0.82rem; margin-bottom:6px;" placeholder="Caption..." />
+            <textarea data-idx="${idx}" data-field="imagePrompt" style="min-height:46px; padding:6px 8px; font-size:0.78rem;">${escapeHtml(s.imagePrompt)}</textarea>
+            <div class="scene-controls">
+              <button class="btn btn-sm btn-green" data-action="playSlice" data-idx="${idx}">▶ Audio</button>
+              <button class="btn btn-sm" data-action="nudgeStart" data-delta="-0.2" data-idx="${idx}">S -0.2s</button>
+              <button class="btn btn-sm" data-action="nudgeStart" data-delta="0.2" data-idx="${idx}">S +0.2s</button>
+              <button class="btn btn-sm" data-action="nudgeEnd" data-delta="-0.2" data-idx="${idx}">E -0.2s</button>
+              <button class="btn btn-sm" data-action="nudgeEnd" data-delta="0.2" data-idx="${idx}">E +0.2s</button>
+              <button class="btn btn-sm btn-primary" data-action="regen" data-idx="${idx}">🔄 Regen</button>
+            </div>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function updateSceneThumb(idx) {
+      const el = $(`sceneThumb_${idx}`);
+      if (el && state.scenes[idx]?.imgDataUrl) {
+        el.innerHTML = `<img src="${state.scenes[idx].imgDataUrl}" alt="Scene ${idx + 1}" />`;
+      }
+    }
+
+    $("storyboardList").addEventListener("input", (e) => {
+      const idx = Number(e.target.dataset.idx);
+      const field = e.target.dataset.field;
+      if (isFinite(idx) && field && state.scenes[idx]) {
+        state.scenes[idx][field] = e.target.value;
+      }
+    });
+
+    $("storyboardList").addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.idx);
+      const action = btn.dataset.action;
+      const scene = state.scenes[idx];
+      if (!scene) return;
+
+      if (action === "playSlice") {
+        playAudioSlice(scene.start, scene.end);
+        drawSceneAtTime(scene.start + 0.05);
+      } else if (action === "nudgeStart") {
+        const d = parseFloat(btn.dataset.delta);
+        scene.start = Math.max(0, Math.min(scene.end - 0.4, Number((scene.start + d).toFixed(2))));
+        if (idx > 0) state.scenes[idx - 1].end = scene.start;
+        refreshSceneTimes();
+      } else if (action === "nudgeEnd") {
+        const d = parseFloat(btn.dataset.delta);
+        scene.end = Math.min(state.audioDuration, Math.max(scene.start + 0.4, Number((scene.end + d).toFixed(2))));
+        if (idx < state.scenes.length - 1) state.scenes[idx + 1].start = scene.end;
+        refreshSceneTimes();
+      } else if (action === "regen") {
+        btn.disabled = true;
+        btn.textContent = "⏳...";
+        try {
+          const dataUrl = await generateSceneImage(scene);
+          scene.imgDataUrl = dataUrl;
+          scene.imgEl = await loadImgElement(dataUrl);
+          updateSceneThumb(idx);
+          drawSceneAtTime(scene.start + 0.05);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "🔄 Regen";
+        }
+      }
+    });
+
+    function refreshSceneTimes() {
+      state.scenes.forEach((s, i) => {
+        const el = $(`sceneTime_${i}`);
+        if (el) el.textContent = `${fmtTime(s.start)} – ${fmtTime(s.end)}`;
+      });
+    }
+
+    function playAudioSlice(startSec, endSec) {
+      if (!state.audioBuffer) return;
+      stopPreview();
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioCtx();
+      const src = ctx.createBufferSource();
+      src.buffer = state.audioBuffer;
+      src.connect(ctx.destination);
+      const dur = Math.max(0.2, endSec - startSec);
+      src.start(0, startSec, dur);
+      state.previewCtx = ctx;
+      state.previewSource = src;
+      src.onended = () => { try { ctx.close(); } catch (_) {} };
+    }
+
+    function findSceneAtTime(t) {
+      const adj = Math.max(0, t + state.syncOffset);
+      for (let i = 0; i < state.scenes.length; i++) {
+        if (adj >= state.scenes[i].start && adj < state.scenes[i].end) return { scene: state.scenes[i], idx: i };
+      }
+      if (state.scenes.length) return { scene: state.scenes[state.scenes.length - 1], idx: state.scenes.length - 1 };
+      return { scene: null, idx: -1 };
+    }
+
+    function drawFrameToCanvas(ctx, w, h, currentTime) {
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, w, h);
+
+      const { scene, idx } = findSceneAtTime(currentTime);
+      if (!scene) return -1;
+
+      const dur = Math.max(0.1, scene.end - scene.start);
+      const localP = Math.max(0, Math.min(1, (currentTime + state.syncOffset - scene.start) / dur));
+
+      if (scene.imgEl) {
+        const kb = $("kenBurnsToggle").checked;
+        let scale = 1.0;
+        let tx = 0;
+        if (kb) {
+          if (scene.cameraMotion === "zoom-out") {
+            scale = 1.12 - 0.12 * localP;
+          } else if (scene.cameraMotion === "pan-left") {
+            scale = 1.1;
+            tx = (0.04 - 0.08 * localP) * w;
+          } else if (scene.cameraMotion === "pan-right") {
+            scale = 1.1;
+            tx = (-0.04 + 0.08 * localP) * w;
+          } else {
+            scale = 1.0 + 0.12 * localP;
+          }
+        }
+        const imgAspect = scene.imgEl.width / Math.max(1, scene.imgEl.height);
+        const canvasAspect = w / h;
+        let drawW = w, drawH = h;
+        if (imgAspect > canvasAspect) {
+          drawH = h;
+          drawW = h * imgAspect;
+        } else {
+          drawW = w;
+          drawH = w / imgAspect;
+        }
+        ctx.save();
+        ctx.translate(w / 2 + tx, h / 2);
+        ctx.scale(scale, scale);
+        ctx.drawImage(scene.imgEl, -drawW / 2, -drawH / 2, drawW, drawH);
+        ctx.restore();
+      }
+
+      // Burned-in Captions
+      if ($("captionsToggle").checked && scene.caption) {
+        const fontSize = Math.round(w * (w > h ? 0.033 : 0.048));
+        ctx.font = `800 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+
+        const maxLineW = w * 0.86;
+        const words = scene.caption.split(/\s+/);
+        const lines = [];
+        let line = "";
+        for (const word of words) {
+          const test = line ? `${line} ${word}` : word;
+          if (ctx.measureText(test).width > maxLineW && line) {
+            lines.push(line);
+            line = word;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+
+        const lineH = fontSize * 1.24;
+        const bottomY = h - Math.round(h * 0.06);
+        const boxH = lines.length * lineH + 18;
+        ctx.fillStyle = "rgba(0, 0, 0, 0.58)";
+        ctx.fillRect(w * 0.06, bottomY - boxH + 6, w * 0.88, boxH);
+
+        lines.forEach((ln, i) => {
+          const y = bottomY - (lines.length - 1 - i) * lineH;
+          ctx.lineWidth = Math.max(4, Math.round(fontSize * 0.14));
+          ctx.strokeStyle = "#000";
+          ctx.strokeText(ln, w / 2, y);
+          ctx.fillStyle = "#fff";
+          ctx.fillText(ln, w / 2, y);
+        });
+      }
+      return idx;
+    }
+
+    function drawSceneAtTime(t) {
+      const c = $("previewCanvas");
+      drawFrameToCanvas(c.getContext("2d"), c.width, c.height, t);
+    }
+
+    function stopPreview() {
+      state.isPreviewPlaying = false;
+      if (state.previewRafId) cancelAnimationFrame(state.previewRafId);
+      if (state.previewSource) { try { state.previewSource.stop(); } catch (_) {} state.previewSource = null; }
+      if (state.previewCtx) { try { state.previewCtx.close(); } catch (_) {} state.previewCtx = null; }
+      document.querySelectorAll(".scene-card.playing").forEach((el) => el.classList.remove("playing"));
+    }
+
+    $("stopPreviewBtn").addEventListener("click", stopPreview);
+
+    $("playPreviewBtn").addEventListener("click", async () => {
+      if (!state.audioBuffer || !state.scenes.length) {
+        alert("Upload audio and generate scenes first.");
+        return;
+      }
+      stopPreview();
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioCtx();
+      await ctx.resume();
+      const src = ctx.createBufferSource();
+      src.buffer = state.audioBuffer;
+      src.connect(ctx.destination);
+      src.start(0);
+
+      state.previewCtx = ctx;
+      state.previewSource = src;
+      state.previewStartCtxTime = ctx.currentTime;
+      state.isPreviewPlaying = true;
+
+      let activeIdx = -1;
+      const c = $("previewCanvas");
+      const g = c.getContext("2d");
+
+      function tick() {
+        if (!state.isPreviewPlaying) return;
+        const elapsed = ctx.currentTime - state.previewStartCtxTime;
+        if (elapsed >= state.audioDuration) {
+          stopPreview();
+          return;
+        }
+        $("timecodePill").textContent = `${fmtTime(elapsed)} / ${fmtTime(state.audioDuration)}`;
+        const idx = drawFrameToCanvas(g, c.width, c.height, elapsed);
+        if (idx !== activeIdx) {
+          if (activeIdx >= 0) $(`sceneCard_${activeIdx}`)?.classList.remove("playing");
+          activeIdx = idx;
+          if (activeIdx >= 0) $(`sceneCard_${activeIdx}`)?.classList.add("playing");
+        }
+        state.previewRafId = requestAnimationFrame(tick);
+      }
+      tick();
+    });
+
+    // =========================================================================
+    // STEP 5: BULLETPROOF ANDROID RENDER ENGINE & 5-METHOD DOWNLOAD PANEL
+    // =========================================================================
+    function pickSupportedMime() {
+      const candidates = [
+        { mime: "video/mp4;codecs=avc1.42E01E,mp4a.40.2", ext: "mp4" },
+        { mime: "video/mp4", ext: "mp4" },
+        { mime: "video/webm;codecs=vp9,opus", ext: "webm" },
+        { mime: "video/webm;codecs=vp8,opus", ext: "webm" },
+        { mime: "video/webm", ext: "webm" }
+      ];
+      for (const c of candidates) {
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported(c.mime)) return c;
+      }
+      return { mime: "", ext: "webm" };
+    }
+
+    async function renderVideo({ durationLimitSec = null, isQuickTest = false }) {
+      if (!isQuickTest && (!state.audioBuffer || !state.scenes.length)) {
+        alert("Please generate scenes first (or use ⚡ Quick 5s Download Test).");
+        return;
+      }
+      stopPreview();
+      const { w, h } = getCanvasDims();
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+
+      const totalRenderDur = isQuickTest
+        ? 5.0
+        : durationLimitSec
+          ? Math.min(durationLimitSec, state.audioDuration)
+          : state.audioDuration;
+
+      $("renderStatusBadge").textContent = "Rendering...";
+      $("renderStatusBadge").className = "badge amber";
+      $("renderProgressBar").style.width = "0%";
+      $("renderProgressPct").textContent = "0%";
+      $("renderProgressLabel").textContent = isQuickTest ? "Rendering 5s test clip..." : `Rendering ${fmtTime(totalRenderDur)} video...`;
+      $("downloadPanel").style.display = "none";
+
+      // Explicit AudioContext resume on user gesture
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const audioCtx = new AudioCtx();
+      await audioCtx.resume();
+      const dest = audioCtx.createMediaStreamDestination();
+
+      let audioSource = null;
+      if (isQuickTest) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 440;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(dest);
+        osc.start();
+        audioSource = osc;
+      } else {
+        const src = audioCtx.createBufferSource();
+        src.buffer = state.audioBuffer;
+        src.connect(dest);
+        src.start(0, 0, totalRenderDur);
+        audioSource = src;
+      }
+
+      // Draw initial frame before starting MediaRecorder
+      if (isQuickTest) {
+        drawQuickTestFrame(ctx, w, h, 0, totalRenderDur);
+      } else {
+        drawFrameToCanvas(ctx, w, h, 0);
+      }
+
+      const canvasStream = canvas.captureStream(30);
+      const combined = new MediaStream([
+        ...canvasStream.getVideoTracks(),
+        ...dest.stream.getAudioTracks()
+      ]);
+
+      const chosen = pickSupportedMime();
+      let recorder;
+      try {
+        recorder = chosen.mime
+          ? new MediaRecorder(combined, { mimeType: chosen.mime, videoBitsPerSecond: 3500000 })
+          : new MediaRecorder(combined);
+      } catch (_) {
+        recorder = new MediaRecorder(combined);
+      }
+
+      const chunks = [];
+      recorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
+
+      const donePromise = new Promise((resolve) => {
+        recorder.onstop = () => resolve();
+      });
+
+      recorder.start(250);
+      const startClock = audioCtx.currentTime;
+
+      await new Promise((resolve) => {
+        function step() {
+          const elapsed = audioCtx.currentTime - startClock;
+          const pct = Math.min(100, Math.round((elapsed / totalRenderDur) * 100));
+          $("renderProgressBar").style.width = `${pct}%`;
+          $("renderProgressPct").textContent = `${pct}%`;
+
+          if (isQuickTest) {
+            drawQuickTestFrame(ctx, w, h, elapsed, totalRenderDur);
+          } else {
+            drawFrameToCanvas(ctx, w, h, elapsed);
+          }
+
+          if (elapsed >= totalRenderDur) {
+            resolve();
+          } else {
+            requestAnimationFrame(step);
+          }
+        }
+        step();
+      });
+
+      try { audioSource.stop(); } catch (_) {}
+      recorder.stop();
+      await donePromise;
+      try { await audioCtx.close(); } catch (_) {}
+
+      const finalMime = recorder.mimeType || chosen.mime || "video/webm";
+      const finalExt = finalMime.includes("mp4") ? "mp4" : "webm";
+      const blob = new Blob(chunks, { type: finalMime });
+
+      if (!blob || blob.size === 0) {
+        $("renderStatusBadge").textContent = "Failed (0 B)";
+        $("renderStatusBadge").className = "badge red";
+        alert("Recording produced an empty file on this browser. Please try Chrome on Android.");
+        return;
+      }
+
+      // Keep previous URL alive until replaced
+      if (state.lastBlobUrl) URL.revokeObjectURL(state.lastBlobUrl);
+      const blobUrl = URL.createObjectURL(blob);
+      state.lastBlob = blob;
+      state.lastBlobUrl = blobUrl;
+      state.lastExt = finalExt;
+      state.lastMime = finalMime;
+
+      const mb = (blob.size / 1048576).toFixed(2);
+      const fileName = isQuickTest ? `test-5s.${finalExt}` : `audio-to-video-pro.${finalExt}`;
+
+      $("videoMetaPill").textContent = `${mb} MB • ${finalExt.toUpperCase()}`;
+      $("outputVideo").src = blobUrl;
+      $("dlDirectBtn").href = blobUrl;
+      $("dlDirectBtn").download = fileName;
+      $("downloadPanel").style.display = "block";
+      $("renderStatusBadge").textContent = "Ready";
+      $("renderStatusBadge").className = "badge green";
+      $("renderProgressLabel").textContent = `Rendered ${fileName} (${mb} MB)`;
+      log(`✅ Video rendered: ${fileName} (${mb} MB, ${finalMime}).`);
+    }
+
+    function drawQuickTestFrame(ctx, w, h, t, dur) {
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#1e1b4b");
+      grad.addColorStop(1, "#064e3b");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      const prog = Math.min(1, t / dur);
+      ctx.fillStyle = "#34d399";
+      ctx.fillRect(w * 0.1, h * 0.72, w * 0.8 * prog, 22);
+      ctx.strokeStyle = "#fff";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(w * 0.1, h * 0.72, w * 0.8, 22);
+
+      ctx.fillStyle = "#fff";
+      ctx.font = `bold ${Math.round(w * 0.045)}px sans-serif`;
+      ctx.textAlign = "center";
+      ctx.fillText("⚡ Android Download Test", w / 2, h * 0.42);
+      ctx.font = `bold ${Math.round(w * 0.032)}px sans-serif`;
+      ctx.fillStyle = "#a7f3d0";
+      ctx.fillText(`${t.toFixed(1)}s / ${dur.toFixed(1)}s`, w / 2, h * 0.56);
+    }
+
+    $("quickTestRenderBtn").addEventListener("click", () => renderVideo({ isQuickTest: true }));
+    $("render20sBtn").addEventListener("click", () => renderVideo({ durationLimitSec: 20 }));
+    $("renderFullBtn").addEventListener("click", () => renderVideo({ durationLimitSec: null }));
+
+    // Method 2: Android Web Share API
+    $("dlShareBtn").addEventListener("click", async () => {
+      if (!state.lastBlob) return;
+      const file = new File([state.lastBlob], `audio-to-video-pro.${state.lastExt}`, { type: state.lastMime });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: "Audio-to-Video Studio Pro" });
+        } catch (err) {
+          if (err.name !== "AbortError") alert("Share failed: " + err.message);
+        }
+      } else {
+        alert("Web Share for video files is not supported in this browser. Use Method 1, 3, 4, or the video player ⋮ menu.");
+      }
+    });
+
+    // Method 3: Data-URI fallback for WebViews
+    $("dlDataUriBtn").addEventListener("click", () => {
+      if (!state.lastBlob) return;
+      if (state.lastBlob.size > 40 * 1048576) {
+        alert("Video is larger than 40MB—please use Method 1 (Direct Download) or Method 2 (Save / Share to Phone).");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const a = document.createElement("a");
+        a.href = reader.result;
+        a.download = `audio-to-video-pro.${state.lastExt}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      };
+      reader.readAsDataURL(state.lastBlob);
+    });
+
+    // Method 4: Open in New Tab
+    $("dlNewTabBtn").addEventListener("click", () => {
+      if (state.lastBlobUrl) window.open(state.lastBlobUrl, "_blank");
+    });
+
+    // SRT Subtitles Export
+    $("dlSrtBtn").addEventListener("click", () => {
+      if (!state.scenes.length) {
+        alert("No scenes generated yet.");
+        return;
+      }
+      const srt = state.scenes.map((s, i) =>
+        `${i + 1}\n${fmtSrtTime(s.start)} --> ${fmtSrtTime(s.end)}\n${s.caption}\n`
+      ).join("\n");
+      const blob = new Blob([srt], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "subtitles.srt";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+  </script>
+</body>
+</html>
